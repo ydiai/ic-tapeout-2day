@@ -1,0 +1,55 @@
+{
+  "name": "8‑bit Synchronous FIFO Design Challenge",
+  "process": "28nm CMOS, typical VT, 2‑metal‑layer metal stack",
+  "brief": "area <= 0.5 mm^2；pin_count <= 30；max_power_mw <= 10",
+  "specs": [
+    {
+      "name": "depth_entries",
+      "op": "between",
+      "target": [
+        16,
+        16
+      ],
+      "unit": "entries"
+    },
+    {
+      "name": "data_width_bits",
+      "op": "between",
+      "target": [
+        8,
+        8
+      ],
+      "unit": "bits"
+    },
+    {
+      "name": "clock_freq_mhz",
+      "op": "between",
+      "target": [
+        100,
+        100
+      ],
+      "unit": "MHz"
+    },
+    {
+      "name": "reset_sync_bool",
+      "op": "between",
+      "target": [
+        1,
+        1
+      ],
+      "unit": "bool"
+    },
+    {
+      "name": "max_power_mw",
+      "op": "<=",
+      "target": 10,
+      "unit": "mW"
+    },
+    {
+      "name": "max_throughput_mb_per_s",
+      "op": ">=",
+      "target": 800,
+      "unit": "MB_per_s"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "title": "8‑bit Synchronous FIFO Design Challenge",
+  "domain": "digital",
+  "theme": "High‑speed low‑power FIFO for AI accelerator interconnect",
+  "scenario": "在一個 2 GHz+ 時脈的 GPU/AI 加速器內部，需要一個小型、同步的 8‑bit FIFO 作為跨域資料緩衝。FIFO 必須在 100 MHz 時脈下即時提供寫入/讀出，且必須支援同步復位與 full/empty flag。此規格在面積與功耗極限下仍要保證零錯誤傳輸，對設計與驗證提出極高挑戰。",
+  "difficulty": 4,
+  "process_assumption": "28nm CMOS, typical VT, 2‑metal‑layer metal stack",
+  "specs": [
+    {
+      "name": "depth_entries",
+      "op": "between",
+      "target": [
+        16,
+        16
+      ],
+      "unit": "entries",
+      "cond": "post‑layout functional simulation"
+    },
+    {
+      "name": "data_width_bits",
+      "op": "between",
+      "target": [
+        8,
+        8
+      ],
+      "unit": "bits",
+      "cond": "RTL simulation"
+    },
+    {
+      "name": "clock_freq_mhz",
+      "op": "between",
+      "target": [
+        100,
+        100
+      ],
+      "unit": "MHz",
+      "cond": "dynamic timing analysis"
+    },
+    {
+      "name": "reset_sync_bool",
+      "op": "between",
+      "target": [
+        1,
+        1
+      ],
+      "unit": "bool",
+      "cond": "reset de‑assertion edge test"
+    },
+    {
+      "name": "max_power_mw",
+      "op": "<=",
+      "target": 10,
+      "unit": "mW",
+      "cond": "typical PVT, 100 % activity"
+    },
+    {
+      "name": "max_throughput_mb_per_s",
+      "op": ">=",
+      "target": 800,
+      "unit": "MB_per_s",
+      "cond": "continuous streaming test"
+    }
+  ],
+  "corners": [
+    "typical: 25°C, 1.0 V, typical process",
+    "worst: 85°C, 0.9 V, slow process",
+    "best: -40°C, 1.1 V, fast process"
+  ],
+  "constraints": [
+    "area <= 0.5 mm^2",
+    "pin_count <= 30",
+    "max_power_mw <= 10"
+  ],
+  "tradeoffs": "在 100 MHz、8‑bit、深度 16 的條件下，要同時滿足 ≤10 mW 的功耗上限與 >=800 MB/s 的吞吐量幾乎不可能。提升頻寬會導致更高的切換功耗，而降低功耗則必須減少時脈或資料寬度，兩者相互衝突，需要在功耗與效能間做取捨。",
+  "pitfalls": [
+    "寫指標與讀指標在滿/空狀態下的競爭導致 overflow/underflow",
+    "同步復位釋放時的亞穩定 (metastability) 造成 flag 錯誤"
+  ],
+  "acceptance": {
+    "tool": "iverilog",
+    "testbench_sketch": "Instantiate the FIFO, apply reset, then perform a randomized write/read sequence at 100 MHz, checking that full/empty flags never assert incorrectly and that data integrity holds across all corners.",
+    "metrics": [
+      "depth_entries",
+      "data_width_bits",
+      "clock_freq_mhz",
+      "reset_sync_bool",
+      "max_power_mw",
+      "max_throughput_mb_per_s"
+    ]
+  },
+  "deliverables": [
+    "Verilog RTL (fifo.sv)",
+    "Synthesis script (Makefile)",
+    "Icarus Verilog testbench (fifo_tb.v)",
+    "Post‑layout timing and power report (PDF)",
+    "Verification summary (CSV)"
+  ],
+  "solver_format": "sv",
+  "est_effort_h": 40,
+  "hints": [
+    "使用雙指標環形緩衝區避免額外的比較邏輯。",
+    "在 reset 釋放前先將寫/讀指標清零，確保 full/empty flag 正確初始化。"
+  ],
+  "source": "user",
+  "date": "2026-12-17",
+  "id": "ISS-20261217-001",
+  "warnings": [
+    "未通過檢查（已用盡重試）：depth_entries: between 需要 [lo, hi] 且 lo<hi；data_width_bits: between 需要 [lo, hi] 且 lo<hi；clock_freq_mhz: between 需要 [lo, hi] 且 lo<hi；reset_sync_bool: between 需要 [lo, hi] 且 lo<hi"
+  ],
+  "validated": false
+}
