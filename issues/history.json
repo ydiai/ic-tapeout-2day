@@ -5,5 +5,12 @@
     "theme": "High‑speed low‑power FIFO for AI accelerator interconnect",
     "domain": "digital",
     "date": "2026-12-17"
+  },
+  {
+    "id": "ISS-20261221-002",
+    "title": "On‑Die LDO/IVR for GPU Core Rail – 100 mA/ns Load‑Step Challenge",
+    "theme": "High‑speed on‑die low‑dropout regulator for a GPU core rail with aggressive transient and PSRR requirements",
+    "domain": "analog",
+    "date": "2026-12-21"
   }
 ]

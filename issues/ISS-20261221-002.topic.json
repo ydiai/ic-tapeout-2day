@@ -1,0 +1,43 @@
+{
+  "name": "On‑Die LDO/IVR for GPU Core Rail – 100 mA/ns Load‑Step Challenge",
+  "process": "28 nm CMOS, typical‑high‑Vt, 1.0 V core rail, metal‑2 routing, 2‑poly stack, 0.05 mm² max LDO block",
+  "brief": "area <= 0.05 mm^2；total_power <= 200 mW；supply_voltage = 1.0 V +/- 10%",
+  "specs": [
+    {
+      "name": "load_step_current_ma_per_ns",
+      "op": ">=",
+      "target": 100,
+      "unit": "mA/ns"
+    },
+    {
+      "name": "undershoot_voltage_mv",
+      "op": "<=",
+      "target": 50,
+      "unit": "mV"
+    },
+    {
+      "name": "psrr_10mhz_db",
+      "op": ">=",
+      "target": 60,
+      "unit": "dB"
+    },
+    {
+      "name": "phase_margin_deg",
+      "op": ">=",
+      "target": 60,
+      "unit": "deg"
+    },
+    {
+      "name": "quiescent_current_ua",
+      "op": "<=",
+      "target": 5,
+      "unit": "µA"
+    },
+    {
+      "name": "output_noise_rms_uv",
+      "op": "<=",
+      "target": 10,
+      "unit": "µV"
+    }
+  ]
+}

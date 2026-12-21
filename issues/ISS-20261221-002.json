@@ -1,0 +1,103 @@
+{
+  "title": "On‑Die LDO/IVR for GPU Core Rail – 100 mA/ns Load‑Step Challenge",
+  "domain": "analog",
+  "theme": "High‑speed on‑die low‑dropout regulator for a GPU core rail with aggressive transient and PSRR requirements",
+  "scenario": "設計一顆內嵌於 GPU 核心電源網的 LDO/IVR，必須在 1 V 供電下支援 100 mA/ns 的負載階躍，同時在 10 MHz 仍保持 ≥60 dB 的 PSRR，且在多種 PVT 條件下保持相位裕度 ≥60°、靜態電流 ≤5 µA，並限制輸出欠衝 ≤50 mV。此規格在面積與功耗限制下極具衝突，測試必須在 10 分鐘內完成驗收。",
+  "difficulty": 5,
+  "process_assumption": "28 nm CMOS, typical‑high‑Vt, 1.0 V core rail, metal‑2 routing, 2‑poly stack, 0.05 mm² max LDO block",
+  "specs": [
+    {
+      "name": "load_step_current_ma_per_ns",
+      "op": ">=",
+      "target": 100,
+      "unit": "mA/ns",
+      "cond": "Transient step from 0 A to 2 A in 20 ns"
+    },
+    {
+      "name": "undershoot_voltage_mv",
+      "op": "<=",
+      "target": 50,
+      "unit": "mV",
+      "cond": "During load step, measured 5 µs after transition"
+    },
+    {
+      "name": "psrr_10mhz_db",
+      "op": ">=",
+      "target": 60,
+      "unit": "dB",
+      "cond": "AC sweep, input ripple 1 mV pk‑pk"
+    },
+    {
+      "name": "phase_margin_deg",
+      "op": ">=",
+      "target": 60,
+      "unit": "deg",
+      "cond": "Small‑signal Bode, 1 V output, 2 µA load"
+    },
+    {
+      "name": "quiescent_current_ua",
+      "op": "<=",
+      "target": 5,
+      "unit": "µA",
+      "cond": "No load, 1 V supply"
+    },
+    {
+      "name": "output_noise_rms_uv",
+      "op": "<=",
+      "target": 10,
+      "unit": "µV",
+      "cond": "0.1 Hz–10 MHz bandwidth, 1 V output"
+    }
+  ],
+  "corners": [
+    "TT_25C_1.0V",
+    "FF_125C_0.9V",
+    "SS_-40C_1.1V",
+    "High_Process_Variation"
+  ],
+  "constraints": [
+    "area <= 0.05 mm^2",
+    "total_power <= 200 mW",
+    "supply_voltage = 1.0 V +/- 10%",
+    "pin_count <= 5"
+  ],
+  "tradeoffs": [
+    "Achieving 100 mA/ns load step forces a large compensation capacitor, which inflates area and raises quiescent current, conflicting with the <=5 µA static current goal.",
+    "High PSRR at 10 MHz typically requires a high‑gain, high‑bandwidth loop, which degrades phase margin and can cause instability under FF/SS corners.",
+    "Reducing output noise (<10 µV rms) often means tighter filtering and lower bandwidth, which opposes the fast transient response requirement."
+  ],
+  "pitfalls": [
+    "Pole‑zero placement that is safe at TT may migrate into the right‑half plane under FF, causing loss of stability.",
+    "Insufficient slew‑rate of the error amplifier leads to large undershoot/overshoot during the 100 mA/ns step, especially at low temperature."
+  ],
+  "acceptance": {
+    "tool": "ngspice",
+    "testbench_sketch": "1) Transient load‑step simulation with a 2 A step over 20 ns, capture undershoot and slew. 2) AC sweep from 1 kHz to 100 MHz to extract PSRR at 10 MHz. 3) Small‑signal Bode analysis to read phase margin. 4) DC sweep for quiescent current and output noise PSD.",
+    "metrics": [
+      "load_step_current_ma_per_ns",
+      "undershoot_voltage_mv",
+      "psrr_10mhz_db",
+      "phase_margin_deg",
+      "quiescent_current_ua",
+      "output_noise_rms_uv"
+    ]
+  },
+  "deliverables": [
+    "SPICE netlist (*.sp)",
+    "Parameter sweep report (CSV)",
+    "Stability Bode plot (PNG)",
+    "Load‑step transient waveforms (PNG)",
+    "Design summary PDF"
+  ],
+  "solver_format": "sp",
+  "est_effort_h": 120,
+  "hints": [
+    "Start with a two‑stage LDO using Miller compensation; size the compensation cap to meet the 100 mA/ns slew while budgeting area.",
+    "Run a corner‑aware Monte‑Carlo AC analysis early to see PSRR vs. phase‑margin trade‑off across process extremes."
+  ],
+  "source": "auto",
+  "date": "2026-12-21",
+  "id": "ISS-20261221-002",
+  "warnings": [],
+  "validated": true
+}
