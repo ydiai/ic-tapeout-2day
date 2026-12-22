@@ -12,5 +12,12 @@
     "theme": "High‑speed on‑die low‑dropout regulator for a GPU core rail with aggressive transient and PSRR requirements",
     "domain": "analog",
     "date": "2026-12-21"
+  },
+  {
+    "id": "ISS-20261222-003",
+    "title": "10‑bit 100 MS/s SAR ADC Behavioral Model Challenge",
+    "theme": "SAR ADC with comparator noise, CDAC mismatch, Monte‑Carlo ENOB/SNDR calibration",
+    "domain": "mixed",
+    "date": "2026-12-22"
   }
 ]

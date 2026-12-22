@@ -1,0 +1,103 @@
+{
+  "title": "10‑bit 100 MS/s SAR ADC Behavioral Model Challenge",
+  "domain": "mixed",
+  "theme": "SAR ADC with comparator noise, CDAC mismatch, Monte‑Carlo ENOB/SNDR calibration",
+  "scenario": "設計一個 10‑bit、100 MS/s 的 SAR ADC 行為模型，需在 0.9‑1.2 V 供電下同時滿足高 ENOB 與低功耗。模型必須包含比較器噪聲、CDAC 元件失配與校正迴路，並以 FFT 計算 SNDR、ENOB。規格相互牽制：提升 ENOB 會增加功耗與校正迭代次數，降低功耗則可能犧牲 SNDR。",
+  "difficulty": 4,
+  "process_assumption": "28 nm CMOS, 1‑V core, 2‑metal top metal for high‑speed routing, typical TT corner for baseline.",
+  "specs": [
+    {
+      "name": "enob_bits",
+      "op": ">=",
+      "target": 9.5,
+      "unit": "bits",
+      "cond": "FFT of 2^14‑point, full‑scale sine input"
+    },
+    {
+      "name": "power_mw",
+      "op": "<=",
+      "target": 150,
+      "unit": "mW",
+      "cond": "steady‑state, 100 MS/s, VDD=1.0 V"
+    },
+    {
+      "name": "input_noise_mv_rms",
+      "op": "<=",
+      "target": 0.5,
+      "unit": "mV_rms",
+      "cond": "no input buffer, 25 °C, TT"
+    },
+    {
+      "name": "comparator_offset_stddev_mv",
+      "op": "<=",
+      "target": 2,
+      "unit": "mV",
+      "cond": "Monte‑Carlo, 500 runs, 25 °C"
+    },
+    {
+      "name": "cdac_mismatch_stddev_lsb",
+      "op": "<=",
+      "target": 0.5,
+      "unit": "LSB",
+      "cond": "Monte‑Carlo, 500 runs, 25 °C"
+    },
+    {
+      "name": "sampling_rate_msps",
+      "op": "between",
+      "target": [
+        100,
+        120
+      ],
+      "unit": "MS/s",
+      "cond": "clock jitter <= 0.5 ps"
+    }
+  ],
+  "corners": [
+    "TT_25C",
+    "FF_85C",
+    "SS_0C",
+    "Low_Vdd_0.9V",
+    "High_Vdd_1.2V"
+  ],
+  "constraints": [
+    "area_mm2 <= 2.0",
+    "total_pins <= 40",
+    "supply_voltage_range = 0.9-1.2 V"
+  ],
+  "tradeoffs": "提升 ENOB (>=9.5 bits) 必須加深校正迴路與較高的比較器增益，導致功耗上升至 >150 mW；降低功耗則需減少校正迭代，可能使 ENOB 掉至 <9.0 bits。相同地，縮小 CDAC 單元尺寸可減少面積，但會增加失配，影響 SNDR。",
+  "pitfalls": [
+    "Monte‑Carlo 樣本不足導致 ENOB 估計過於樂觀。",
+    "忽略時鐘抖動對 100 MS/s 取樣點的相位噪聲，會在 FFT 中產生假性 SNDR 降低。",
+    "校正迴路未考慮電源噪聲，導致在 Low_Vdd_0.9V 條件下失效。",
+    "比較器元件模型未加入 metastability，測試時出現不穩定輸出。"
+  ],
+  "acceptance": {
+    "tool": "python",
+    "testbench_sketch": "Python script using numpy/scipy to generate a full‑scale sine, drive the SV model via cocotb, capture output codes, perform 2^14‑point FFT, compute SNDR, ENOB, and run 500 Monte‑Carlo seeds for offset/mismatch.",
+    "metrics": [
+      "enob_bits",
+      "power_mw",
+      "input_noise_mv_rms",
+      "comparator_offset_stddev_mv",
+      "cdac_mismatch_stddev_lsb",
+      "sampling_rate_msps"
+    ]
+  },
+  "deliverables": [
+    "SystemVerilog behavioral model (sv)",
+    "Calibration algorithm (Python)",
+    "Cocotb testbench (Python)",
+    "Verification report (PDF) with FFT plots, Monte‑Carlo histograms, PVT sweep tables"
+  ],
+  "solver_format": "sv",
+  "est_effort_h": 80,
+  "hints": [
+    "使用 fixed‑point arithmetic (Q1.15) 於校正迴路，可在 Python 中快速模擬。",
+    "先在 TT 角落驗證基本功能，再逐步加入 Monte‑Carlo 與 PVT 變化，避免一次性模擬過大導致 10 分鐘驗收失敗。"
+  ],
+  "source": "auto",
+  "date": "2026-12-22",
+  "id": "ISS-20261222-003",
+  "warnings": [],
+  "validated": true
+}

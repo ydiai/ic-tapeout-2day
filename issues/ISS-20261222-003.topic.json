@@ -1,0 +1,46 @@
+{
+  "name": "10‑bit 100 MS/s SAR ADC Behavioral Model Challenge",
+  "process": "28 nm CMOS, 1‑V core, 2‑metal top metal for high‑speed routing, typical TT corner for baseline.",
+  "brief": "area_mm2 <= 2.0；total_pins <= 40；supply_voltage_range = 0.9-1.2 V",
+  "specs": [
+    {
+      "name": "enob_bits",
+      "op": ">=",
+      "target": 9.5,
+      "unit": "bits"
+    },
+    {
+      "name": "power_mw",
+      "op": "<=",
+      "target": 150,
+      "unit": "mW"
+    },
+    {
+      "name": "input_noise_mv_rms",
+      "op": "<=",
+      "target": 0.5,
+      "unit": "mV_rms"
+    },
+    {
+      "name": "comparator_offset_stddev_mv",
+      "op": "<=",
+      "target": 2,
+      "unit": "mV"
+    },
+    {
+      "name": "cdac_mismatch_stddev_lsb",
+      "op": "<=",
+      "target": 0.5,
+      "unit": "LSB"
+    },
+    {
+      "name": "sampling_rate_msps",
+      "op": "between",
+      "target": [
+        100,
+        120
+      ],
+      "unit": "MS/s"
+    }
+  ]
+}

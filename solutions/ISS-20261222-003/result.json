@@ -1,0 +1,182 @@
+{
+  "issue_id": "ISS-20261222-003",
+  "title": "10‑bit 100 MS/s SAR ADC Behavioral Model Challenge",
+  "format": "sv",
+  "tool": "iverilog",
+  "attempts": 3,
+  "history": [
+    {
+      "attempt": 1,
+      "static": [
+        "沒有程式碼區塊"
+      ],
+      "specs": [
+        {
+          "name": "enob_bits",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "power_mw",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "input_noise_mv_rms",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "comparator_offset_stddev_mv",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "cdac_mismatch_stddev_lsb",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "sampling_rate_msps",
+          "worst": null,
+          "status": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "attempt": 2,
+      "static": [
+        "沒有程式碼區塊"
+      ],
+      "specs": [
+        {
+          "name": "enob_bits",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "power_mw",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "input_noise_mv_rms",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "comparator_offset_stddev_mv",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "cdac_mismatch_stddev_lsb",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "sampling_rate_msps",
+          "worst": null,
+          "status": "UNKNOWN"
+        }
+      ]
+    },
+    {
+      "attempt": 3,
+      "static": [
+        "沒有程式碼區塊"
+      ],
+      "specs": [
+        {
+          "name": "enob_bits",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "power_mw",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "input_noise_mv_rms",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "comparator_offset_stddev_mv",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "cdac_mismatch_stddev_lsb",
+          "worst": null,
+          "status": "UNKNOWN"
+        },
+        {
+          "name": "sampling_rate_msps",
+          "worst": null,
+          "status": "UNKNOWN"
+        }
+      ]
+    }
+  ],
+  "passed": false,
+  "scenarios": [
+    "seed1",
+    "seed2",
+    "seed3"
+  ],
+  "specs": [
+    {
+      "name": "enob_bits",
+      "op": ">=",
+      "target": 9.5,
+      "worst": null,
+      "per_scenario": [],
+      "status": "UNKNOWN"
+    },
+    {
+      "name": "power_mw",
+      "op": "<=",
+      "target": 150,
+      "worst": null,
+      "per_scenario": [],
+      "status": "UNKNOWN"
+    },
+    {
+      "name": "input_noise_mv_rms",
+      "op": "<=",
+      "target": 0.5,
+      "worst": null,
+      "per_scenario": [],
+      "status": "UNKNOWN"
+    },
+    {
+      "name": "comparator_offset_stddev_mv",
+      "op": "<=",
+      "target": 2,
+      "worst": null,
+      "per_scenario": [],
+      "status": "UNKNOWN"
+    },
+    {
+      "name": "cdac_mismatch_stddev_lsb",
+      "op": "<=",
+      "target": 0.5,
+      "worst": null,
+      "per_scenario": [],
+      "status": "UNKNOWN"
+    },
+    {
+      "name": "sampling_rate_msps",
+      "op": "between",
+      "target": [
+        100,
+        120
+      ],
+      "worst": null,
+      "per_scenario": [],
+      "status": "UNKNOWN"
+    }
+  ]
+}
